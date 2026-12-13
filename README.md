@@ -4,17 +4,30 @@
 
 </div>
 
-Welcome to my GitHub! I'm Yeray, a final-year Applied Data Science student at UCM and a Data Science Intern at Velle Capital, where I build PySpark pipelines on Databricks and AI agents that automate data work for real estate investment.
+**I turn messy data into things people use.** This year that meant an AI agent that does an hour of manual work in 5 minutes, a geocoder running in production, and 2nd prize out of more than 800 projects in the Madrid region open-data datathon.
 
-I got into Data Science because I enjoy the analytical effort that lets you see the big picture and spot what others miss, and because I'm drawn to prediction: knowing what's coming so I can act on it today. Since then I've built projects on credit risk scoring, spatial asset valuation, energy commodity volatility and macro/market research.
+I'm Yeray, a final-year Applied Data Science student at UCM and Data Science Intern at Velle Capital, where data and AI are used to value distressed real estate. I like two things about this job: spotting what others miss, and proving it before anyone acts on it.
 
-Excited to share my projects here as I build toward a career in Data Science and AI.
+### What I've built
 
-**What I'm working on:**
+🏆 **[Kuanto](https://kuantoapp.github.io/): 2nd prize, DataMad 2026** ([code](https://github.com/Kuantoapp/kuantoapp.github.io))<br>
+Type in your salary and it shows how much money you'd have left each month in every area of the Madrid region. I led the team of three, built the economic engine (tax, rent, transport, living costs) and set up how we worked with AI: agents write the code, 8 reviewer agents check it, and CI blocks the merge without their verdict. *800+ projects submitted, 48 shortlisted, 12 finalists.*
 
-- 💼 Interning at **Velle Capital** (Data Science): I built a Python agent with the Claude Agent SDK that standardises client datatapes arriving in different formats, and a text-based geocoding pipeline over the Spanish cadastre, built with PySpark and Delta Lake on Databricks and now running in production to find comparables for property valuation. I got here thanks to **[MadridDataHouse](https://github.com/yeraybc/MadridDataHouse)**, my spatial ML model for Madrid housing prices.
-- 📊 Building **[Credit Scoring E2E](https://github.com/yeraybc/home-credit-default-risk)**: An end-to-end credit risk pipeline on the Home Credit Default Risk dataset (30M+ rows across 4 tables, 163 engineered features, 1,500+ tests, CI with GitHub Actions). Feature engineering is done; I'm now modelling, with cross-validation, class-imbalance strategies compared per model and a holdout kept untouched until the final evaluation.
-- 📄 Writing a **[research paper](https://www.linkedin.com/feed/update/urn:li:activity:7506652202367848448/)** on forecasting energy commodity volatility (Brent and Henry Hub natural gas) with GARCH, HAR and neural networks (BiLSTM, attention), tested out of sample and with VaR backtesting. I'll share it with professors for feedback before submitting it to a journal, while I prepare the **FRM Part I** (Nov 2026).
+💼 **Velle Capital: from manual work to production**
+- **AI agent (Claude Agent SDK).** I noticed the team standardising client spreadsheets by hand and proposed automating it. 40 files went from about an hour to 5 minutes, with 98% of fields right and the doubtful ones passed to a person. Built in my first week, now in pilot.
+- **Geocoder (PySpark, Delta Lake, Databricks).** Hundreds of thousands of listings hid their address, so they couldn't be used to value anything. Now over 9 in 10 assets in the main provinces have at least 5 comparables within 1 km. Idea to approval in two and a half weeks, now in production.
+- **Trust.** I was cleared to run my own projects after 5 working days, when the usual wait is a month. Since then: property tax, community fee prediction and, under way, energy-efficiency documents for homes across Spain.
+
+🏠 **[MadridDataHouse](https://github.com/yeraybc/MadridDataHouse): the project that got me hired**<br>
+Spatial ML for Madrid housing prices, live as a Shiny app. It cuts the error of a classic regression by 17.8% and leaves no spatial bias in the residuals. Velle Capital saw my post about it and got in touch.
+
+📊 **[Home Credit: what sets defaulters apart](https://github.com/yeraybc/home-credit-default-risk)**<br>
+Two columns that say nothing on their own, divided by each other, separate clients who default 5.6% of the time from those who default 18.6%. An exploratory analysis of 31M rows with a statistical test behind every decision, 163 features and 1,072 tests.
+
+📄 **[Forecasting energy volatility](https://www.linkedin.com/feed/update/urn:li:activity:7506652202367848448/): research paper, in progress**<br>
+Do neural networks beat a 4-coefficient model on Brent and natural gas? Not in my tests, and the paper shows why. In gas, the simple model (HAR) cuts the forecast loss by 52.7% against GARCH. I'm preparing it for a journal, alongside the **FRM Part I**.
+
+👉 More projects, with their metrics and the decisions behind them: **[yeraybenito.vercel.app](https://yeraybenito.vercel.app/)**
 
 ### Reach out to me!
 
