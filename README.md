@@ -16,19 +16,22 @@ An economic model of the entire Madrid region. Enter your salary, household and 
 
 💼 **Velle Capital: models and AI agents for real estate valuation**<br>
 I was cleared to run my own projects after 5 working days, when the usual wait is a month. Eleven weeks in, three are in production and the business uses them.
-- **Predictive models.** I took two from a blank page to production: property tax and community fees, two costs with no figure available per home. In the first I cut the error by more than two thirds against the baseline; in the second I made each lookup over four times faster.
-- **Geospatial data at scale (PySpark, Databricks).** My geocoder turned data without coordinates into a source the team can work with. On the way I caught a silent error that placed homes in the wrong town without any warning.
-- **AI agents (Claude Agent SDK, Claude Code).** I proposed and built an agent that does an hour of manual work in 5 minutes, with 98% of fields right and a memory I designed so it doesn't repeat mistakes. I'm now running a multi-agent research system of my own design, with human checkpoints and defences against prompt injection.
-- **How I work.** I direct AI agents that write, review and audit the code. The rules for accepting a model are set before seeing its results, and I answer for every decision and every figure.
+- **Predictive models.** I took two from a blank page to production: property tax and community fees, two yearly costs with no figure available per home. Median error fell from 52.8% to between 13% and 17% in the first, depending on the area, and from 50.3% to 30.1% in the second, on held-out data opened only once. Its range holds the declared fee in 8 out of 10 homes, and I made each lookup over four times faster.
+- **Geospatial data at scale (PySpark, Databricks).** I built the geocoder that works out where each listing really is when the ad doesn't say. The company uses it in its internal platform to see listings on the map, and every point says how precise it is. On the way I caught a silent error that placed homes in the wrong town without any warning.
+- **AI agents (Claude Agent SDK, Claude Code).** Every client sends its data in a different layout, with its own column names and gaps, and matching it all by hand took an hour per batch. I proposed and built an agent that does it in 5 minutes with 98% of fields right. It remembers what it learns and passes doubtful cases to a person. I'm now running a multi-agent research system of my own design.
+- **How I work.** In my first week I went through the whole workflow with my supervisor, found the bottlenecks and built my own harness around them: agents and skills that write, review and audit the code under rules set before seeing any result. It lets me move fast with care, and I answer for every figure.
 
 🤖 **Claude x Talky Labs hackathon: 4th of 18 teams**<br>
-12 hours to reconcile 1.9M bank transactions of a fictional multinational, working out which invoices each payment settles. I led the team of four. My data analysis added about 6 points over the baseline, and I then improved how the algorithm matches several payments to several invoices. We scored 95.78, less than a point behind the winners.
+12 hours to reconcile 1.9M bank transactions of a fictional multinational, working out which invoices each payment settles. I led the team of four: I proposed the plan and split the work by each person's background and strengths, so that nobody overlapped and everyone worked on what they do best. My data analysis added about 6 points over the baseline, and I then improved how the algorithm matches several payments to several invoices. We scored 95.78, less than a point behind the winners.
 
 🏠 **[MadridDataHouse](https://github.com/yeraybc/MadridDataHouse): the project that got me hired** ([live app](https://yeraybc.shinyapps.io/MadridDataHouse/))<br>
 Spatial machine learning that prices any home in Madrid, free and without asking for your details. I compared spatial econometrics with tuned Random Forest and XGBoost models: error fell 17.8% against a classic regression, with no spatial bias left in the residuals. Velle Capital saw my post about it and got in touch.
 
-📊 **[Home Credit: what sets defaulters apart](https://github.com/yeraybc/home-credit-default-risk)**<br>
-Two columns that say nothing on their own, divided by each other, separate clients who default 5.6% of the time from those who default 18.6%. I found signals like that in 31M rows of credit history, with a statistical test behind every decision, and turned them into 163 features covered by 1,072 tests.
+📊 **[Home Credit: what gives away a client who won't pay](https://github.com/yeraybc/home-credit-default-risk)**<br>
+A full investigation into 31M rows of credit history, with a hypothesis, a statistical test and an effect size behind every decision.
+- **Signal hidden in plain sight.** Debt and credit say nothing on their own. Divided by each other, they separate clients who default 5.6% of the time from those who default 18.6%.
+- **Silent errors.** The obvious late-payment flag marked as clean 1,834 of the 3,334 clients who were late that very day. Filling missing history with zeros, the usual default, reversed the ranking of the variables.
+- **Ready for a model.** 163 features from a reproducible pipeline that only learns from training data, with memory cut from 4.9 GB to 0.5 GB and 1,072 tests.
 
 📄 **[Forecasting energy volatility](https://www.linkedin.com/feed/update/urn:li:activity:7506652202367848448/): research paper, in progress**<br>
 Do neural networks beat a 4-coefficient model on Brent and natural gas? In my out-of-sample tests they don't. In gas, the simple model (HAR) cuts the forecast loss by 52.7% against GARCH. I'm preparing the paper for a journal while I study for the **FRM Part I**.
